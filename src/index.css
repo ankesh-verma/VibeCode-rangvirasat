@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-navy: #0F2342;
+  --color-royal-navy-dark: #081529;
+  --color-saffron: #F4A623;
+  --color-mustard: #D6A52A;
+  --color-peacock-teal: #0E7C86;
+  --color-royal-purple: #603A78;
+  --color-warm-ivory: #FAF9F5;
+  --color-ivory-surface: #F4F2EC;
+  --color-ivory-deep: #E6E2D8;
+  --color-deep-charcoal: #142136;
+  --color-muted-umber: #4B586E;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-warm-ivory);
+    color: var(--color-deep-charcoal);
+  }
+
+  body {
+    /* Subtle handloom khadi parchment texture using gentle geometric crosshatch */
+    background-color: var(--color-warm-ivory);
+    background-image:
+      radial-gradient(rgba(214, 165, 42, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(15, 35, 66, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Traditional Indian woven zari border band */
+.ethnic-border-top {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #0F2342 0px,
+      #0F2342 14px,
+      #F4A623 14px,
+      #F4A623 20px,
+      #0E7C86 20px,
+      #0E7C86 26px,
+      #B8333A 26px,
+      #B8333A 30px
+    );
+  height: 3px;
+}
+
+/* Traditional scalloped toran accent bar */
+.toran-pattern-band {
+  height: 10px;
+  background-color: #0F2342;
+  background-image:
+    radial-gradient(circle at 12px 0, #F4A623 4px, transparent 4.5px),
+    radial-gradient(circle at 12px 0, #FAF9F5 7px, transparent 7.5px);
+  background-size: 24px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Double-line traditional manuscript framing */
+.traditional-frame {
+  border: 1px solid rgba(15, 35, 66, 0.25);
+  box-shadow:
+    inset 0 0 0 4px #FAF9F5,
+    inset 0 0 0 5px rgba(214, 165, 42, 0.45),
+    0 12px 30px -16px rgba(10, 22, 40, 0.2);
+}
+
+.traditional-card-frame {
+  border: 1px solid rgba(15, 35, 66, 0.18);
+  box-shadow:
+    inset 0 0 0 3px #F4F2EC,
+    inset 0 0 0 4px rgba(214, 165, 42, 0.28);
+}
+
+.ethnic-diamond-rule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ethnic-diamond-rule::before,
+.ethnic-diamond-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(15, 35, 66, 0.38), rgba(214, 165, 42, 0.65), transparent);
+}
+
+.artwork-frame-shadow {
+  box-shadow:
+    0 14px 34px -12px rgba(10, 22, 40, 0.22),
+    0 2px 6px rgba(15, 35, 66, 0.08);
+}
+
+/* Polished Sheesham / Teak Wooden Rajasthani Jharokha Frame Finish */
+.jharokha-wood-outer {
+  position: relative;
+  padding: 9px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 214, 165, 0.05) 0px,
+      rgba(255, 214, 165, 0.05) 2px,
+      rgba(0, 0, 0, 0.09) 2px,
+      rgba(0, 0, 0, 0.09) 5px,
+      transparent 5px,
+      transparent 9px
+    ),
+    linear-gradient(135deg, #8b5426 0%, #5b3113 38%, #7a461e 68%, #3c1e0a 100%);
+  border: 1px solid #301707;
+  box-shadow:
+    inset 0 1px 0 rgba(247, 207, 148, 0.5),
+    inset 0 -2px 4px rgba(24, 10, 3, 0.68),
+    0 12px 24px -12px rgba(10, 22, 40, 0.42),
+    0 3px 8px rgba(42, 20, 7, 0.24);
+}
+
+.jharokha-wood-arch-outer {
+  position: relative;
+  padding: 10px 12px 14px 12px;
+  border-radius: 6px 6px 4px 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 214, 165, 0.05) 0px,
+      rgba(255, 214, 165, 0.05) 2px,
+      rgba(0, 0, 0, 0.09) 2px,
+      rgba(0, 0, 0, 0.09) 5px,
+      transparent 5px,
+      transparent 10px
+    ),
+    linear-gradient(145deg, #965b2b 0%, #5e3214 34%, #7f4920 62%, #3a1d09 100%);
+  border: 1px solid #2c1406;
+  box-shadow:
+    inset 0 1px 1px rgba(252, 214, 156, 0.55),
+    inset 0 -3px 6px rgba(20, 8, 2, 0.72),
+    0 16px 32px -12px rgba(10, 22, 40, 0.45),
+    0 5px 12px rgba(42, 20, 7, 0.28);
+}
+
+.jharokha-brass-inlay {
+  position: relative;
+  border: 1.5px solid #d6a52a;
+  box-shadow:
+    0 0 0 1px #3d1f0b,
+    inset 0 0 12px rgba(18, 8, 2, 0.52);
+  background-color: #2c1507;
+  overflow: hidden;
+}
+
+.jharokha-wood-sill {
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #b87c44 0%, #6c3b17 48%, #361a08 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 225, 180, 0.52),
+    0 3px 6px rgba(10, 22, 40, 0.35);
+}
