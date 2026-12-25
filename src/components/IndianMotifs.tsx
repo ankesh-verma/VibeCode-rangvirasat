@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { sanitizeImageUrl } from '../data/catalog';
 
+export const BRAND_LOGO_URL = '/assets/aistudio/Rangvirasat_Indian_Heritage_Logo_25a6e8b2.png';
+
 export function BrandMandalaMark({ className = 'w-8 h-8' }: { className?: string }) {
   return (
     <svg

@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
-import { BrandMandalaMark } from './IndianMotifs';
+import { BRAND_LOGO_URL } from './IndianMotifs';
 
 export function Footer() {
   const { settings, navigate, paymentConfig } = useStore();
@@ -14,12 +14,18 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand column */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <BrandMandalaMark className="w-9 h-9" />
-              <span className="font-serif-display text-2xl font-bold tracking-[0.06em] text-[#F4A623]">
-                {settings.brandName}
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={() => navigate({ page: 'home' })}
+              className="inline-block bg-[#FAF9F5] px-3.5 py-2 rounded-sm shadow-sm cursor-pointer border border-[#D6A52A]/40"
+              aria-label={`${settings.brandName} Home`}
+            >
+              <img
+                src={BRAND_LOGO_URL}
+                alt={`${settings.brandName} – Explore · Learn · Buy`}
+                className="h-14 w-auto object-contain"
+              />
+            </button>
             <p className="text-sm leading-relaxed text-[#FAF9F5]/72 max-w-xs">
               {settings.tagline}. Handcrafted with archival inks, mineral pigments, and timeless reverence for India’s regional art lineages.
             </p>

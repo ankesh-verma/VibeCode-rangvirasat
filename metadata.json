@@ -1,5 +1,5 @@
 {
-  "name": "Rangvirasat",
+  "name": "Rangvirasat Art Gallery",
   "description": "Rangvirasat is a boutique Indian art gallery offering handmade Mandala Art, Mithila (Madhubani) Paintings, and traditional folk artwork delivered across India.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

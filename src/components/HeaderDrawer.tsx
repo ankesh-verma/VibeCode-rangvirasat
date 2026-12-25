@@ -10,7 +10,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { BrandMandalaMark } from './IndianMotifs';
+import { BRAND_LOGO_URL } from './IndianMotifs';
 
 export function HeaderDrawer() {
   const {
@@ -112,12 +112,14 @@ export function HeaderDrawer() {
               <button
                 type="button"
                 onClick={() => navigate({ page: 'home' })}
-                className="flex items-center gap-2.5 text-left cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2342] rounded-sm"
+                aria-label={`${settings.brandName} Home`}
+                className="flex items-center text-left cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2342] rounded-sm"
               >
-                <BrandMandalaMark className="w-8 h-8 shrink-0" />
-                <span className="font-serif-display text-xl sm:text-2xl font-bold tracking-[0.06em] text-[#0F2342]">
-                  {settings.brandName}
-                </span>
+                <img
+                  src={BRAND_LOGO_URL}
+                  alt={`${settings.brandName} – Explore · Learn · Buy`}
+                  className="h-11 sm:h-12 w-auto object-contain mix-blend-multiply"
+                />
               </button>
             </div>
 
@@ -230,16 +232,19 @@ export function HeaderDrawer() {
             onClick={() => setDrawerOpen(false)}
           />
           <aside className="relative z-10 w-[86vw] max-w-sm bg-[#FAF9F5] h-full shadow-2xl flex flex-col border-r border-[#0F2342]/20">
-            <div className="px-6 py-5 border-b border-[#0F2342]/15 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <BrandMandalaMark className="w-8 h-8" />
-                <div>
-                  <p className="font-serif-display text-xl font-bold tracking-[0.06em] text-[#0F2342] leading-none">
-                    {settings.brandName}
-                  </p>
-                  <p className="text-[11px] text-[#4B586E] mt-1">Handmade Indian Art</p>
-                </div>
-              </div>
+            <div className="px-6 py-4 border-b border-[#0F2342]/15 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => navigate({ page: 'home' })}
+                aria-label={`${settings.brandName} Home`}
+                className="cursor-pointer focus-visible:outline-none"
+              >
+                <img
+                  src={BRAND_LOGO_URL}
+                  alt={settings.brandName}
+                  className="h-14 w-auto object-contain mix-blend-multiply"
+                />
+              </button>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
